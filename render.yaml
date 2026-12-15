@@ -3,7 +3,8 @@ services:
     name: praman
     runtime: docker
     plan: starter
-    dockerfilePath: ./Dockerfile
+    rootDir: .
+    dockerfilePath: Dockerfile
     healthCheckPath: /api/health
     envVars:
       - key: PORT
