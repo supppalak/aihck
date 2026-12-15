@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: praman
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 4173
+      - key: DB_PATH
+        value: /data/praman.sqlite
+    disk:
+      name: praman-data
+      mountPath: /data
+      sizeGB: 1

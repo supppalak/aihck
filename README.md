@@ -65,3 +65,25 @@ For a quick visual check without the API, open `dist/index.html?demo=1` in a bro
 ## Notes
 
 The API uses password hashing with scrypt, hashed session tokens in HttpOnly/SameSite cookies, origin checks for mutations, parameterised SQL, input validation, security headers and role checks on protected routes. The seeded supplier portfolio is demonstration data.
+
+## Deploy full stack
+
+The repository includes a production `Dockerfile` and a Render blueprint. The container builds the React app, then runs the Node API and serves the compiled frontend from the same process. SQLite is stored at `/data/praman.sqlite`, which is mounted as a persistent disk.
+
+On Render:
+
+1. Create a new Blueprint instance and select `https://github.com/supppalak/aihck`.
+2. Render detects `render.yaml` and provisions the web service plus a 1 GB disk.
+3. Wait for `/api/health` to become healthy.
+4. Sign in with one of the demo accounts.
+
+For Railway, Fly.io or a VPS:
+
+```bash
+docker build -t praman .
+docker run -p 4173:4173 -v praman-data:/data praman
+```
+
+Set `PORT` if the platform injects its own port. The server binds `0.0.0.0` by default and respects `PORT`, `HOST` and `DB_PATH`.
+
+Do not deploy this as a static-only site. Vercel's static hosting cannot run the Node API or persist SQLite. Use a container or Node host with a writable persistent disk.

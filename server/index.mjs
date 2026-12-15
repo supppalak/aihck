@@ -18,6 +18,7 @@ const DIST_DIR = join(ROOT, "dist");
 const DATA_DIR = join(ROOT, "data");
 const DB_PATH = process.env.DB_PATH || join(DATA_DIR, "praman.sqlite");
 const PORT = Number(process.env.PORT || 4173);
+const HOST = process.env.HOST || "0.0.0.0";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
 if (DB_PATH !== ":memory:") mkdirSync(dirname(DB_PATH), { recursive: true });
@@ -1486,8 +1487,8 @@ const server = createServer(appHandler);
 export { server };
 
 if (!process.env.PRAMAN_NO_LISTEN) {
-  server.listen(PORT, "127.0.0.1", () => {
-    console.log(`Praman is running at http://localhost:${PORT}`);
+  server.listen(PORT, HOST, () => {
+    console.log(`Praman is running at http://${HOST}:${PORT}`);
   });
 }
 
