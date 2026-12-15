@@ -68,12 +68,12 @@ The API uses password hashing with scrypt, hashed session tokens in HttpOnly/Sam
 
 ## Deploy full stack
 
-The repository includes a production `Dockerfile` and a Render blueprint. The container builds the React app, then runs the Node API and serves the compiled frontend from the same process. SQLite is stored at `/data/praman.sqlite`, which is mounted as a persistent disk.
+The repository includes a Render blueprint and a production `Dockerfile`. The app builds the React frontend, then runs the Node API and serves the compiled frontend from the same process. SQLite is stored at `/data/praman.sqlite`, which is mounted as a persistent disk.
 
 On Render:
 
 1. Create a new Blueprint instance and select `https://github.com/supppalak/aihck`.
-2. Render detects `render.yaml` and provisions the web service plus a 1 GB disk.
+2. Render detects `render.yaml`, installs dependencies with `npm ci`, builds the frontend, starts the API, and provisions a 1 GB disk.
 3. Wait for `/api/health` to become healthy.
 4. Sign in with one of the demo accounts.
 
